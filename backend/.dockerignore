@@ -1,0 +1,10 @@
+node_modules
+dist
+.pnpm-store
+.git
+.gitignore
+.prettierrc
+Dockerfile*
+dockerfile
+npm-debug.log
+pnpm-debug.log

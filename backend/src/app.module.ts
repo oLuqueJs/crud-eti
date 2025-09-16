@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { RecipeEntity } from './modules/recipe/recipe.entity';
+import { IngredientEntity } from './modules/ingredient/ingredient.entity';
+import { join } from 'path';
+import { RecipeModule } from './modules/recipe/recipe.module';
+import { IngredientModule } from './modules/ingredient/ingredient.module';
 
 const isDocker = process.env.IN_DOCKER === 'true';
 
@@ -8,7 +13,7 @@ const isDocker = process.env.IN_DOCKER === 'true';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: isDocker ? ['.env.docker', '.env'] : ['.env.local', '.env'],
+      envFilePath: isDocker ? ['.env.docker', '.env'] : ['.env', '.env.docker'],
     }),
     TypeOrmModule.forRoot({
       type: 'postgres',
@@ -18,13 +23,16 @@ const isDocker = process.env.IN_DOCKER === 'true';
       password: process.env.DB_PASS,
       database: process.env.DB_NAME,
       autoLoadEntities: true,
-      migrations: [__dirname + '/migrations/{.ts,.js}'],
+      entities: [RecipeEntity, IngredientEntity],
       migrationsRun: true,
+      migrations: [join(__dirname, 'migrations', '*.js')],
       synchronize: false,
-      logging: false
+      logging: false,
     }),
-  ],
-  controllers: [],
-  providers: [],
+      RecipeModule,
+      IngredientModule,
+    ],
+    controllers: [],
+    providers: [],
 })
 export class AppModule {}

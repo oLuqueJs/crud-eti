@@ -1,3 +1,4 @@
+import { Type } from "class-transformer";
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class CreateRecipeDTO {
@@ -7,6 +8,7 @@ export class CreateRecipeDTO {
 
     @IsNumber()
     @IsNotEmpty()
+    @Type(() => Number)
     prepTime: number;
 
     @IsNumber()

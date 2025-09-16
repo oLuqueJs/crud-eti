@@ -1,22 +1,23 @@
-import { Column, CreateDateColumn, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-import { Timestamp } from "typeorm/browser";
-import { RecipeIngredientEntity } from "../recipe-ingredient/recipe-ingredient.entity";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
 import type { Relation } from "typeorm";
+import { RecipeEntity } from "../recipe/recipe.entity";
 
 @Entity('ingredient')
+@Unique('uq_ingredient_per_recipe', ['recipe', 'name'])
 export class IngredientEntity {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({ type: 'string', nullable: false})
+    @Column({ type: 'varchar', nullable: false})
     name: string;
 
-    @OneToMany(() => RecipeIngredientEntity, (ri) => ri.ingredientId)
-    recipeIngredients: Relation<RecipeIngredientEntity[]>;
+    @ManyToOne(() => RecipeEntity, (r) => r.ingredients, { onDelete: 'CASCADE', nullable: false })
+    @JoinColumn({ name: 'recipe_id' })
+    recipe: Relation<RecipeEntity>
 
-    @CreateDateColumn({ name: 'created_at'})
+    @CreateDateColumn({ name: 'created_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP'})
     createdAt: Date;
 
-    @UpdateDateColumn({ name: 'updated_at'})
+    @UpdateDateColumn({ name: 'updated_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
     updatedAt: Date;
 }

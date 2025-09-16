@@ -1,26 +1,29 @@
-import { Body, Controller, DefaultValuePipe, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Query } from "@nestjs/common";
 import { IngredientService } from "./ingredient.service";
 import { CreateIngredientDTO } from "./dto/create-ingredient.dto";
-import { UpdateIngredientDTO } from "./dto/update-ingredient.dto";
 
-@Controller('ingredient')
+@Controller('recipes/:recipeId/ingredients')
 export class IngredientController {
     constructor(
         private readonly ingredientService: IngredientService
     ) {}
 
     @Post()
-    async create(@Body() dto: CreateIngredientDTO) {
-        return await this.ingredientService.create(dto);
+    create(
+        @Param('recipeId', ParseIntPipe) recipeId: number,
+        @Body() dto: CreateIngredientDTO,
+    ) {
+        return this.ingredientService.createForRecipe(recipeId, dto);
     }
 
+
     @Get()
-    async list(
-        @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-        @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    list(
+        @Param('recipeId', ParseIntPipe) recipeId: number,
+        @Query('page') page = 1,
+        @Query('limit') limit = 10,
     ) {
-        const [data, total] = await this.ingredientService.findAll(page, limit);
-        return { data, meta: { total, page, limit } }
+        return this.ingredientService.listByRecipe(recipeId, Number(page), Number(limit));
     }
 
     @Get(':id')
@@ -28,20 +31,9 @@ export class IngredientController {
         return await this.ingredientService.findOne(id);
     }
 
-    @Patch(':id')
-    async update(
-        @Param('id', ParseIntPipe) id: number,
-        @Body() dto: UpdateIngredientDTO,
-    ) {
-        return await this.ingredientService.update(id, dto);
-    }
-
     @Delete(':id')
-    remove(@
-        Param('id', ParseIntPipe) id: number
-    ) {
+    remove(@Param('id', ParseIntPipe) id: number) {
         return this.ingredientService.remove(id);
     }
-
 
 }
