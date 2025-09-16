@@ -1,0 +1,51 @@
+# CRUD Fullstack Monorepo 🌶️
+
+Este projeto é um CRUD fullstack utilizando **NestJS** no backend e **React** no frontend, organizados em um monorepo e integrados via **Docker Compose**.
+
+## Tecnologias
+
+<p align="left">
+    <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS Badge"/>
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Badge"/>
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite Badge"/>
+    <img src="https://img.shields.io/badge/pnpm-222222?style=for-the-badge&logo=pnpm&logoColor=F69220" alt="pnpm Badge"/>
+    <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose Badge"/>
+</p>
+
+## Estrutura do Projeto
+
+```
+crud/
+├─ backend/    # API NestJS
+├─ front/      # Aplicação React
+├─ docker-compose.yaml
+└─ readme.md
+```
+
+## Como rodar
+
+1. **Clone o repositório:**
+        ```
+        git clone https://github.com/oLuqueJs/crud.git
+        cd crud
+        ```
+
+2. **Configure variáveis de ambiente (backend local):**
+        - Copie `.env.example` para `.env` em `backend/` e ajuste-o caso utilize localmente sem o docker.
+
+3. **Suba os containers:**
+        ```
+        docker-compose up --build
+        ```
+
+4. **Acesse:**
+        - Frontend: [http://localhost:5137](http://localhost:5173)
+        - Backend: [http://localhost:3000](http://localhost:3000)
+
+## Scripts úteis
+
+- **Instalar dependências:**  
+    `pnpm install` (na raiz, `backend/` ou `front/`)
+- **Rodar localmente sem Docker:**  
+    - Backend: `cd backend && pnpm start`
+    - Frontend: `cd frontend && pnpm start`

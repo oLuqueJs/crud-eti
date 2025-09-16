@@ -1,0 +1,46 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env.docker
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+    networks:
+      - crud_net
+
+  frontend:
+    build: ./front
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - crud_net
+
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: crud
+      IN_DOCKER: true
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - crud_net
+
+volumes:
+  pgdata:
+
+networks:
+  crud_net:
+    driver: bridge
